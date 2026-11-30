@@ -1,0 +1,20 @@
+---
+import { apps } from "../../data/desktop-apps.js";
+import DesktopIcon from "./DesktopIcon.astro";
+import Window from "./Window.astro";
+import Taskbar from "./Taskbar.astro";
+---
+<main class="desktop" data-desktop>
+  <nav class="desktop__icons" aria-label="Desktop">
+    {apps.map((a) => <DesktopIcon id={a.id} label={a.label} glyph={a.glyph} />)}
+  </nav>
+  {apps.map((a) => (
+    <Window id={a.id} title={a.label} accent={a.accent}>
+      <p>Placeholder: the {a.label} content arrives in Phase 4.</p>
+    </Window>
+  ))}
+</main>
+<Taskbar />
+<script>
+  import "../../scripts/window-manager.js";
+</script>

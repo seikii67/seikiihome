@@ -1,0 +1,16 @@
+/* Phones: icons become a grid, windows become full-screen panels. */
+@media (max-width: 700px) {
+  .desktop__icons {
+    display: grid; grid-template-columns: repeat(3, 1fr); align-content: start;
+    height: auto; padding: var(--space-3);
+  }
+  .icon { width: 100%; }
+  .window {
+    left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important;
+    border-radius: 0; box-shadow: none;
+  }
+  .window__resize, [data-action="minimize"], [data-action="maximize"], .taskbar__tasks { display: none; }
+  .window__title { cursor: default; }
+  .window__buttons button, .theme-toggle { width: 40px; height: 40px; }
+  .taskbar { justify-content: space-between; }
+}

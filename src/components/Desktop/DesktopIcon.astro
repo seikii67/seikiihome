@@ -1,0 +1,7 @@
+---
+const { id, label, glyph } = Astro.props;
+---
+<button type="button" class="icon" data-open={id}>
+  <span class="icon__glyph" aria-hidden="true">{glyph}</span>
+  <span class="icon__label">{label}</span>
+</button>

@@ -1,0 +1,62 @@
+/* ==========================================================
+   theme.css: every color, font, size and spacing lives here.
+   Change a value here and the whole site updates.
+   Light/dark: edit BOTH dark blocks (they must match).
+   ========================================================== */
+:root {
+  /* fonts (real fonts are added in Phase 5) */
+  --font-ui: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-body: ui-monospace, "Cascadia Mono", Consolas, "Noto Sans JP", monospace;
+
+  /* sizes + spacing */
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+
+  /* borders, shadows, motion, desktop sizes */
+  --border-width: 2px;
+  --radius: 4px;
+  --shadow-offset: 4px;
+  --anim-fast: 120ms;
+  --taskbar-h: 44px;
+  --icon-size: 56px;
+
+  /* accents (same in both modes) */
+  --accent-pink: #ffb3c7;
+  --accent-blue: #b8d8ff;
+  --accent-lemon: #fff3b0;
+  --titlebar-text: #3a2f3f;
+  --btn-bg: #fff6ee;
+
+  /* light mode */
+  --desktop-bg: #f3d9e4;
+  --window-bg: #fff6ee;
+  --text: #3a2f3f;
+  --border: #3a2f3f;
+  --shadow-color: #3a2f3f55;
+  --focus: #6b3fa0;
+}
+
+:root[data-theme="dark"] {
+  --desktop-bg: #2b2230;
+  --window-bg: #3a2f45;
+  --text: #f1e6ec;
+  --border: #d9c8e0;
+  --shadow-color: #120d16;
+  --focus: #b8d8ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desktop-bg: #2b2230;
+    --window-bg: #3a2f45;
+    --text: #f1e6ec;
+    --border: #d9c8e0;
+    --shadow-color: #120d16;
+    --focus: #b8d8ff;
+  }
+}

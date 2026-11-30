@@ -1,0 +1,42 @@
+.desktop { position: fixed; inset: 0 0 var(--taskbar-h) 0; overflow: hidden; }
+
+.desktop__icons {
+  display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start;
+  gap: var(--space-2); height: 100%; padding: var(--space-3);
+}
+.icon {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  width: 88px; padding: var(--space-1); background: none;
+  border: var(--border-width) solid transparent; border-radius: var(--radius);
+}
+.icon:hover { border-color: var(--border); }
+.icon__glyph {
+  display: grid; place-items: center; width: var(--icon-size); height: var(--icon-size);
+  font-size: var(--text-lg); background: var(--window-bg);
+  border: var(--border-width) solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
+}
+.icon__label { font-family: var(--font-ui); font-size: var(--text-sm); }
+
+.taskbar {
+  position: fixed; inset: auto 0 0 0; z-index: 10000; height: var(--taskbar-h);
+  display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2);
+  background: var(--window-bg); border-top: var(--border-width) solid var(--border);
+  font-family: var(--font-ui);
+}
+.taskbar__start {
+  padding: var(--space-1) var(--space-2); background: var(--accent-pink); color: var(--titlebar-text);
+  border: var(--border-width) solid var(--titlebar-text); border-radius: var(--radius); font-weight: 700;
+}
+.taskbar__tasks { flex: 1; display: flex; gap: var(--space-1); overflow-x: auto; }
+.task {
+  padding: var(--space-1) var(--space-2); background: var(--window-bg);
+  border: var(--border-width) solid var(--border); border-radius: var(--radius); white-space: nowrap;
+}
+.task.is-active { background: var(--win-accent); color: var(--titlebar-text); }
+.task.is-min { opacity: 0.6; }
+.theme-toggle {
+  width: 32px; height: 32px; background: var(--btn-bg); color: var(--titlebar-text);
+  border: var(--border-width) solid var(--titlebar-text); border-radius: var(--radius);
+}
+.taskbar__clock { font-size: var(--text-sm); min-width: 5ch; text-align: right; }

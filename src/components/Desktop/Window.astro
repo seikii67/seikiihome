@@ -1,0 +1,16 @@
+---
+const { id, title, accent = "var(--accent-pink)", w = 460, h = 340 } = Astro.props;
+---
+<section class="window" data-window={id} data-w={w} data-h={h}
+  style={`--win-accent:${accent}`} role="dialog" aria-labelledby={`${id}-title`} hidden>
+  <header class="window__title">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <div class="window__buttons">
+      <button type="button" data-action="minimize" aria-label={`Minimize ${title}`}>–</button>
+      <button type="button" data-action="maximize" aria-label={`Maximize ${title}`}>□</button>
+      <button type="button" data-action="close" aria-label={`Close ${title}`}>×</button>
+    </div>
+  </header>
+  <div class="window__body"><slot /></div>
+  <div class="window__resize" aria-hidden="true"></div>
+</section>
