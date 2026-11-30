@@ -1,6 +1,11 @@
+---
+import { t, other, home } from "../../i18n/index.js";
+const { lang = "en" } = Astro.props;
+---
 <footer class="taskbar">
   <span class="taskbar__start">seikiiuogh</span>
   <div class="taskbar__tasks" data-tasks></div>
+  <a class="lang-switch" href={home(other(lang))} lang={other(lang)}>{t(lang, "lang.switch")}</a>
   <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">☾</button>
   <span class="taskbar__clock" data-clock></span>
 </footer>

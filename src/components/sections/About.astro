@@ -1,0 +1,7 @@
+---
+import { Content as En } from "../../data/about.en.md";
+import { Content as Ja } from "../../data/about.ja.md";
+const { lang = "en" } = Astro.props;
+const Content = lang === "ja" ? Ja : En;
+---
+<div class="prose"><Content /></div>

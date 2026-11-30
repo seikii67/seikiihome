@@ -1,0 +1,11 @@
+{
+  "app.about": "自己紹介", "app.now": "いま", "app.shelf": "本棚", "app.japanese": "日本語",
+  "app.english": "英語", "app.blog": "ブログ", "app.notes": "ノート", "app.links": "リンク",
+  "app.contact": "連絡先", "app.projects": "作品",
+  "placeholder": "準備中:あとで中身を入れます。",
+  "now.learning": "勉強中", "now.reading": "読書", "now.watching": "視聴",
+  "now.playing": "ゲーム", "now.listening": "音楽", "now.goals": "目標",
+  "now.empty": "まだなし",
+  "contact.empty": "公開している連絡先はまだありません。",
+  "lang.switch": "English"
+}

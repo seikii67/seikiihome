@@ -1,0 +1,13 @@
+---
+import data from "../../data/links.json";
+---
+{data.categories.map((c) => (
+  <section>
+    <h3 class="section-title">{c.name}</h3>
+    <ul class="link-list">
+      {c.items.map((i) => (
+        <li>{i.url ? <a href={i.url} target="_blank" rel="noopener noreferrer">{i.label}</a> : <span>{i.label}</span>}</li>
+      ))}
+    </ul>
+  </section>
+))}

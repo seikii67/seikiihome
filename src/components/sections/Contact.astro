@@ -1,0 +1,11 @@
+---
+import data from "../../data/contact.json";
+import { t } from "../../i18n/index.js";
+const { lang = "en" } = Astro.props;
+const items = data.items.filter((i) => i.url); // empty url = not shown
+---
+{items.length ? (
+  <ul class="link-list">
+    {items.map((i) => <li><a href={i.url} target="_blank" rel="noopener noreferrer">{i.label}</a></li>)}
+  </ul>
+) : <p>{t(lang, "contact.empty")}</p>}

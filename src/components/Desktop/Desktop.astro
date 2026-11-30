@@ -1,20 +1,32 @@
 ---
 import { apps } from "../../data/desktop-apps.js";
+import { t } from "../../i18n/index.js";
 import DesktopIcon from "./DesktopIcon.astro";
 import Window from "./Window.astro";
 import Taskbar from "./Taskbar.astro";
+import About from "../sections/About.astro";
+import Now from "../sections/Now.astro";
+import Links from "../sections/Links.astro";
+import Contact from "../sections/Contact.astro";
+
+const { lang = "en" } = Astro.props;
+const sections = { about: About, now: Now, links: Links, contact: Contact }; // others show a placeholder
+const visible = apps.filter((a) => !a.hidden);
 ---
 <main class="desktop" data-desktop>
   <nav class="desktop__icons" aria-label="Desktop">
-    {apps.map((a) => <DesktopIcon id={a.id} label={a.label} glyph={a.glyph} />)}
+    {visible.map((a) => <DesktopIcon id={a.id} label={t(lang, `app.${a.id}`)} glyph={a.glyph} />)}
   </nav>
-  {apps.map((a) => (
-    <Window id={a.id} title={a.label} accent={a.accent}>
-      <p>Placeholder: the {a.label} content arrives in Phase 4.</p>
-    </Window>
-  ))}
+  {visible.map((a) => {
+    const Section = sections[a.id];
+    return (
+      <Window id={a.id} title={t(lang, `app.${a.id}`)} accent={a.accent}>
+        {Section ? <Section lang={lang} /> : <p>{t(lang, "placeholder")}</p>}
+      </Window>
+    );
+  })}
 </main>
-<Taskbar />
+<Taskbar lang={lang} />
 <script>
   import "../../scripts/window-manager.js";
 </script>

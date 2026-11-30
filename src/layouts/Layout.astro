@@ -3,11 +3,12 @@ import "../styles/theme.css";
 import "../styles/global.css";
 import "../styles/desktop.css";
 import "../styles/windows.css";
+import "../styles/sections.css";
 import "../styles/mobile.css";
-const { title = "seikiiuogh" } = Astro.props;
+const { title = "seikiiuogh", lang = "en" } = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
