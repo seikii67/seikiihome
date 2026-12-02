@@ -5,7 +5,8 @@ import "../styles/desktop.css";
 import "../styles/windows.css";
 import "../styles/sections.css";
 import "../styles/mobile.css";
-const { title = "seikiiuogh", lang = "en" } = Astro.props;
+import "../styles/light-skin.css";
+const { title = "seikiihome", lang = "en" } = Astro.props;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -15,10 +16,11 @@ const { title = "seikiiuogh", lang = "en" } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <script is:inline>
-      // Apply the saved theme before first paint so there is no color flash.
+      // Set the theme before first paint (saved choice, else the system setting).
       try {
         var t = localStorage.getItem("seikiiuogh:theme");
-        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
   </head>

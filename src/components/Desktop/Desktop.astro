@@ -5,23 +5,23 @@ import DesktopIcon from "./DesktopIcon.astro";
 import Window from "./Window.astro";
 import Taskbar from "./Taskbar.astro";
 import About from "../sections/About.astro";
-import Now from "../sections/Now.astro";
-import Links from "../sections/Links.astro";
 import Contact from "../sections/Contact.astro";
+import Shelf from "../sections/Shelf.astro";
+import Lingos from "../sections/Lingos.astro";
 
 const { lang = "en" } = Astro.props;
-const sections = { about: About, now: Now, links: Links, contact: Contact }; // others show a placeholder
+const sections = { about: About, contact: Contact, shelf: Shelf, lingos: Lingos }; // others show a placeholder
 const visible = apps.filter((a) => !a.hidden);
 ---
 <main class="desktop" data-desktop>
   <nav class="desktop__icons" aria-label="Desktop">
-    {visible.map((a) => <DesktopIcon id={a.id} label={t(lang, `app.${a.id}`)} glyph={a.glyph} />)}
+    {visible.map((a) => <DesktopIcon id={a.id} label={t(lang, `app.${a.id}`)} glyph={a.glyph} accent={a.accent} />)}
   </nav>
   {visible.map((a) => {
     const Section = sections[a.id];
     return (
-      <Window id={a.id} title={t(lang, `app.${a.id}`)} accent={a.accent}>
-        {Section ? <Section lang={lang} /> : <p>{t(lang, "placeholder")}</p>}
+      <Window id={a.id} title={t(lang, `app.${a.id}`)} accent={a.accent} w={a.w} h={a.h}>
+        {Section ? <Section lang={lang} /> : <p>{t(lang, "soon")}</p>}
       </Window>
     );
   })}
@@ -29,4 +29,5 @@ const visible = apps.filter((a) => !a.hidden);
 <Taskbar lang={lang} />
 <script>
   import "../../scripts/window-manager.js";
+  import "../../scripts/tabs.js";
 </script>

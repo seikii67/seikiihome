@@ -2,7 +2,7 @@ wazzup, I'm human, born in 2007. As of writing this, I'm a university student ma
 
 ## things I'm into
 
-Literature, languages, productivity, and family.
+Literature, languages, productivity, family, games, and Japanese stuff.
 
 ## where I'm headed
 

@@ -1,0 +1,7 @@
+{
+  "tabs": [
+    { "id": "books", "site": "Loreful", "url": "https://loreful.app/u/seiki" },
+    { "id": "manga", "site": "MangaBaka", "url": "https://mangabaka.org/" },
+    { "id": "anime", "site": "AniList", "url": "https://anilist.co/user/Seikii69/" }
+  ]
+}

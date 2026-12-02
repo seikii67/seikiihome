@@ -1,14 +1,14 @@
 /* ==========================================================
    theme.css: every color, font, size and spacing lives here.
-   Change a value here and the whole site updates.
+   Light and dark share ONE structure; only the colors below differ.
+   Dark  = pure black desktop, white text, softer gray windows.
+   Light = sage green desktop, cream windows.
    Light/dark: edit BOTH dark blocks (they must match).
    ========================================================== */
 :root {
-  /* fonts (real fonts are added in Phase 5) */
   --font-ui: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --font-body: ui-monospace, "Cascadia Mono", Consolas, "Noto Sans JP", monospace;
 
-  /* sizes + spacing */
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
@@ -17,46 +17,54 @@
   --space-3: 1rem;
   --space-4: 1.5rem;
 
-  /* borders, shadows, motion, desktop sizes */
-  --border-width: 2px;
-  --radius: 4px;
-  --shadow-offset: 4px;
+  --radius: 6px;
+  --border-width: 1px;
   --anim-fast: 120ms;
-  --taskbar-h: 44px;
-  --icon-size: 56px;
-
-  /* accents (same in both modes) */
-  --accent-pink: #ffb3c7;
-  --accent-blue: #b8d8ff;
-  --accent-lemon: #fff3b0;
-  --titlebar-text: #3a2f3f;
-  --btn-bg: #fff6ee;
+  --taskbar-h: 36px;
 
   /* light mode */
-  --desktop-bg: #f3d9e4;
-  --window-bg: #fff6ee;
-  --text: #3a2f3f;
-  --border: #3a2f3f;
-  --shadow-color: #3a2f3f55;
-  --focus: #6b3fa0;
+  --desktop-bg: #b9c9b0;
+  --window-bg: #f3ecd9;
+  --bar-bg: #e4dcc2;
+  --text: #1f2420;          /* text on the desktop + taskbar */
+  --window-text: #1f2420;   /* text inside windows */
+  --dim: #4b5246;
+  --border: #8d9484;
+  --border-active: #3d4438;
+  --accent-pink: #7d3623;
+  --accent-blue: #24506a;
+  --accent-lemon: #5f5009;
+  --focus: #24506a;
 }
 
 :root[data-theme="dark"] {
-  --desktop-bg: #2b2230;
-  --window-bg: #3a2f45;
-  --text: #f1e6ec;
-  --border: #d9c8e0;
-  --shadow-color: #120d16;
-  --focus: #b8d8ff;
+  --desktop-bg: #000000;
+  --window-bg: #151515;
+  --bar-bg: #232323;
+  --text: #ffffff;
+  --window-text: #e4e4e4;
+  --dim: #9a9a9a;
+  --border: #3a3a3a;
+  --border-active: #8a8a8a;
+  --accent-pink: #d3869b;
+  --accent-blue: #83a598;
+  --accent-lemon: #d8a657;
+  --focus: #83a598;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --desktop-bg: #2b2230;
-    --window-bg: #3a2f45;
-    --text: #f1e6ec;
-    --border: #d9c8e0;
-    --shadow-color: #120d16;
-    --focus: #b8d8ff;
+    --desktop-bg: #000000;
+    --window-bg: #151515;
+    --bar-bg: #232323;
+    --text: #ffffff;
+    --window-text: #e4e4e4;
+    --dim: #9a9a9a;
+    --border: #3a3a3a;
+    --border-active: #8a8a8a;
+    --accent-pink: #d3869b;
+    --accent-blue: #83a598;
+    --accent-lemon: #d8a657;
+    --focus: #83a598;
   }
 }

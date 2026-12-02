@@ -156,6 +156,16 @@ function init() {
     win.addEventListener("pointercancel", end);
   });
 
+  // Middle-click a taskbar tab or a window's title bar to close that window.
+  document.addEventListener("mousedown", (e) => {
+    if (e.button === 1 && e.target.closest(".task, .window__title")) e.preventDefault(); // no autoscroll
+  });
+  document.addEventListener("auxclick", (e) => {
+    if (e.button !== 1) return;
+    const id = e.target.closest(".task")?.dataset.task ?? e.target.closest(".window__title")?.closest("[data-window]")?.dataset.window;
+    if (id) { e.preventDefault(); close(id); }
+  });
+
   window.addEventListener("resize", renderAll); // keep windows inside the screen
 
   pickNext();

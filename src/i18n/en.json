@@ -1,11 +1,7 @@
 {
-  "app.about": "about", "app.now": "now", "app.shelf": "shelf", "app.japanese": "japanese",
-  "app.english": "english", "app.blog": "blog", "app.notes": "notes", "app.links": "links",
-  "app.contact": "contact", "app.projects": "projects",
-  "placeholder": "Coming soon: this window gets its content in a later step.",
-  "now.learning": "learning", "now.reading": "reading", "now.watching": "watching",
-  "now.playing": "playing", "now.listening": "listening", "now.goals": "goals",
-  "now.empty": "nothing yet",
-  "contact.empty": "No public contact methods yet.",
-  "lang.switch": "日本語"
+  "app.about": "about", "app.shelf": "shelf", "app.lingos": "lingos",
+  "app.blog": "blog", "app.contact": "contact", "app.projects": "projects",
+  "placeholder": "coming soon~~~",
+  "shelf.books": "books", "shelf.manga": "manga", "shelf.anime": "anime",
+  "open": "open ↗"
 }

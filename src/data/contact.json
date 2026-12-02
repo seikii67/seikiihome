@@ -1,7 +1,11 @@
 {
   "items": [
-    { "label": "email", "url": "" },
-    { "label": "social", "url": "" },
-    { "label": "linkedin", "url": "" }
+    { "label": "facebook", "icon": "facebook", "url": "https://www.facebook.com/hung.minh.871481/" },
+    { "label": "discord", "icon": "discord", "url": "https://discord.gg/WpFd5DJD" },
+    { "label": "x", "icon": "x", "url": "https://x.com/seikii67" },
+    { "label": "github", "icon": "github", "url": "https://github.com/seikii67" },
+    { "label": "pinterest", "icon": "pinterest", "url": "https://pin.it/HZWeWq6Fs" },
+    { "label": "linkedin", "icon": "linkedin", "url": "https://www.linkedin.com/in/hung-minh-552150367/" },
+    { "label": "email", "icon": "", "url": "" }
   ]
 }

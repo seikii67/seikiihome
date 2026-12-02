@@ -1,11 +1,23 @@
 ---
 import data from "../../data/contact.json";
+import { icons } from "../../data/icons.js";
 import { t } from "../../i18n/index.js";
 const { lang = "en" } = Astro.props;
-const items = data.items.filter((i) => i.url); // empty url = not shown
 ---
-{items.length ? (
-  <ul class="link-list">
-    {items.map((i) => <li><a href={i.url} target="_blank" rel="noopener noreferrer">{i.label}</a></li>)}
-  </ul>
-) : <p>{t(lang, "contact.empty")}</p>}
+<ul class="contact-list">
+  {data.items.map((i) => {
+    const ic = icons[i.icon];
+    const badge = typeof ic === "string"
+      ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ic} /></svg>
+      : ic?.text ? <span class="icon-text" aria-hidden="true">{ic.text}</span> : null;
+    return (
+      <li>
+        {i.url ? (
+          <a class="contact-link" href={i.url} target="_blank" rel="noopener noreferrer">{badge}<span>{i.label}</span></a>
+        ) : (
+          <span class="contact-link">{badge}<span>{i.label}</span> <em class="soon">{t(lang, "placeholder")}</em></span>
+        )}
+      </li>
+    );
+  })}
+</ul>

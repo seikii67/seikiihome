@@ -1,0 +1,28 @@
+---
+// tabs = [{ id, label, url? , text? }]. A tab with url shows that site in a frame.
+const { name, tabs = [], openText = "open in new tab ↗", note = "" } = Astro.props;
+---
+<div class="tabs" data-tabs>
+  <div class="tablist" role="tablist">
+    {tabs.map((t, i) => (
+      <button type="button" role="tab" class="tab" id={`${name}-tab-${t.id}`}
+        aria-controls={`${name}-panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"}
+        tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+    ))}
+  </div>
+  {tabs.map((t, i) => (
+    <div class="tabpanel" role="tabpanel" id={`${name}-panel-${t.id}`}
+      aria-labelledby={`${name}-tab-${t.id}`} hidden={i !== 0}>
+      {t.url ? (
+        <>
+          <div class="embed-bar">
+            <a href={t.url} target="_blank" rel="noopener noreferrer">{openText}</a>
+            <span class="embed-note">{note}</span>
+          </div>
+          <iframe class="embed" src={t.url} title={t.label} loading="lazy" referrerpolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+        </>
+      ) : <p>{t.text}</p>}
+    </div>
+  ))}
+</div>

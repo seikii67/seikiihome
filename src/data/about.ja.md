@@ -1,3 +1,3 @@
-日本語版はあとで書きます。
+coming soon~~~
 
 <!-- src/data/about.ja.md -->

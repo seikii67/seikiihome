@@ -1,7 +1,7 @@
 ---
-const { id, label, glyph } = Astro.props;
+const { id, label, glyph, accent = "var(--accent-pink)" } = Astro.props;
 ---
-<button type="button" class="icon" data-open={id}>
+<button type="button" class="icon" data-open={id} style={`--win-accent:${accent}`}>
   <span class="icon__glyph" aria-hidden="true">{glyph}</span>
   <span class="icon__label">{label}</span>
 </button>
