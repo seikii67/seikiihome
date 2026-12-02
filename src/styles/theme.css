@@ -1,5 +1,8 @@
 /* ==========================================================
    theme.css: every color, font, size and spacing lives here.
+   DARK IS THE MASTER DESIGN. Light is only a color swap of it.
+   Light mode may change color values in this file and nothing else:
+   never add [data-theme="light"] or color-scheme: light rules in other files.
    Light and dark share ONE structure; only the colors below differ.
    Dark  = pure black desktop, white text, softer gray windows.
    Light = sage green desktop, cream windows.
