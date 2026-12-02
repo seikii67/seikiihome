@@ -1,0 +1,64 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { formatDate, getPublishedPosts } from "../../data/blog.js";
+import { t } from "../../i18n/index.js";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const postLang = post.data.lang || "en";
+const desktopBase = postLang === "ja" || postLang === "vi" ? `/${postLang}/` : "/";
+const backHref = `${desktopBase}?open=blog:${post.id}`;
+---
+<Layout
+  title={`${post.data.title} — seikiihome`}
+  lang={postLang}
+  description={post.data.description || post.data.title}
+  bodyClass="is-scrollable"
+>
+  <main class="reader">
+    <nav class="reader__bar">
+      <a class="tui-btn" href={backHref} data-reader-back data-slug={post.id}>
+        {t(postLang, "blog.backDesktop")}
+      </a>
+      <button
+        type="button"
+        class="theme-toggle"
+        data-theme-toggle
+        data-label-light={t(postLang, "aria.themeLight")}
+        data-label-dark={t(postLang, "aria.themeDark")}
+        aria-label={t(postLang, "aria.themeDark")}
+      >☾</button>
+    </nav>
+    <article class="prose reader__card">
+      <header class="blog__article-head">
+        <div class="blog__meta">
+          <time datetime={formatDate(post.data.date)}>{formatDate(post.data.date)}</time>
+          <span class="blog__lang">[{postLang}]</span>
+          {post.data.tags.length > 0 && (
+            <span class="blog__tags">{post.data.tags.map((tag) => `#${tag}`).join(" ")}</span>
+          )}
+        </div>
+        <h1 class="blog__article-title">{post.data.title}</h1>
+      </header>
+      <Content />
+    </article>
+  </main>
+  <script>
+    import "../../scripts/theme-toggle.js";
+    const back = document.querySelector("[data-reader-back]");
+    const from = new URLSearchParams(location.search).get("from");
+    if (back && (from === "en" || from === "ja" || from === "vi")) {
+      const base = from === "en" ? "/" : `/${from}/`;
+      back.setAttribute("href", `${base}?open=blog:${back.dataset.slug}`);
+    }
+  </script>
+</Layout>

@@ -1,0 +1,72 @@
+---
+import { render } from "astro:content";
+import { formatDate, getAllTags, getPublishedPosts } from "../../data/blog.js";
+import { t } from "../../i18n/index.js";
+
+const { lang = "en" } = Astro.props;
+const posts = await getPublishedPosts();
+const tags = getAllTags(posts);
+const rendered = await Promise.all(
+  posts.map(async (post) => ({
+    post,
+    Content: (await render(post)).Content,
+  }))
+);
+---
+<div class="blog" data-blog data-site-lang={lang}>
+  {posts.length === 0 ? (
+    <p class="soon">{t(lang, "blog.empty")}</p>
+  ) : (
+    <>
+      <div class="blog__view" data-blog-list>
+        {tags.length > 0 && (
+          <div class="blog__tags-bar" role="group" aria-label={t(lang, "aria.blogTags")}>
+            <button type="button" class="tab" data-blog-tag="all" aria-pressed="true">{t(lang, "blog.all")}</button>
+            {tags.map((tag) => (
+              <button type="button" class="tab" data-blog-tag={tag} aria-pressed="false">#{tag}</button>
+            ))}
+          </div>
+        )}
+        <ul class="blog__list">
+          {posts.map((post) => (
+            <li data-blog-row data-tags={post.data.tags.join(",")}>
+              <button type="button" class="blog__item" data-blog-open={post.id}>
+                <span class="blog__meta">
+                  <time datetime={formatDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                  <span class="blog__lang">[{post.data.lang}]</span>
+                </span>
+                <span class="blog__title">{post.data.title}</span>
+                {post.data.tags.length > 0 && (
+                  <span class="blog__tags">{post.data.tags.map((tag) => `#${tag}`).join(" ")}</span>
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p class="soon" data-blog-empty hidden>{t(lang, "blog.noMatch")}</p>
+      </div>
+
+      <div class="blog__reader" data-blog-reader hidden>
+        <div class="blog__bar">
+          <button type="button" class="tui-btn" data-blog-back>{t(lang, "blog.back")}</button>
+          <a class="blog__permalink" data-blog-permalink href="/">{t(lang, "blog.page")}</a>
+        </div>
+        {rendered.map(({ post, Content }) => (
+          <article class="prose blog__article" data-blog-post={post.id} hidden>
+            <header class="blog__article-head">
+              <div class="blog__meta">
+                <time datetime={formatDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                <span class="blog__lang">[{post.data.lang}]</span>
+                {post.data.tags.length > 0 && (
+                  <span class="blog__tags">{post.data.tags.map((tag) => `#${tag}`).join(" ")}</span>
+                )}
+              </div>
+              <h1 class="blog__article-title">{post.data.title}</h1>
+            </header>
+            <Content />
+          </article>
+        ))}
+      </div>
+    </>
+  )}
+</div>

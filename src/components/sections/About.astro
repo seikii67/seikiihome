@@ -2,8 +2,9 @@
 import { Content as En } from "../../data/about.en.md";
 import { Content as Ja } from "../../data/about.ja.md";
 import { Content as Vi } from "../../data/about.vi.md";
+import { t } from "../../i18n/index.js";
 const { lang = "en" } = Astro.props;
 const Content = { en: En, ja: Ja, vi: Vi }[lang] ?? En;
 ---
-<img class="pfp" src="/images/pfp.jpg" alt="Profile picture" width="120" height="120" />
+<img class="pfp" src="/images/pfp.jpg" alt={t(lang, "about.pfpAlt")} width="120" height="120" />
 <div class="prose"><Content /></div>

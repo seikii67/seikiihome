@@ -1,17 +1,14 @@
 ---
 import data from "../../data/shelf.json";
 import { t } from "../../i18n/index.js";
+import Tabs from "../common/Tabs.astro";
 const { lang = "en" } = Astro.props;
+const tabs = data.tabs.map((x) => ({ id: x.id, label: t(lang, `shelf.${x.id}`) }));
 ---
-<div class="tabs" data-tabs>
-  <div class="tabs__list" role="tablist">
-    {data.tabs.map((x, i) => (
-      <button type="button" class="tab" role="tab" data-tab={x.id} aria-selected={i === 0 ? "true" : "false"}>{t(lang, `shelf.${x.id}`)}</button>
-    ))}
-  </div>
-  {data.tabs.map((x, i) => (
-    <div class="tabs__panel" role="tabpanel" data-panel={x.id} hidden={i !== 0}>
-      <a class="open-card" href={x.url} target="_blank" rel="noopener noreferrer">{new URL(x.url).hostname} {t(lang, "open")}</a>
-    </div>
+<Tabs name="shelf" tabs={tabs}>
+  {data.tabs.map((x) => (
+    <a slot={x.id} class="open-card" href={x.url} target="_blank" rel="noopener noreferrer">
+      {new URL(x.url).hostname} {t(lang, "open")}
+    </a>
   ))}
-</div>
+</Tabs>

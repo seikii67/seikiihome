@@ -1,14 +1,15 @@
 ---
-const { id, title, accent = "var(--accent-pink)", w = 460, h = 340 } = Astro.props;
+import { t } from "../../i18n/index.js";
+const { id, title, accent = "var(--accent-pink)", w = 460, h = 340, lang = "en" } = Astro.props;
 ---
 <section class="window" data-window={id} data-w={w} data-h={h}
-  style={`--win-accent:${accent}`} role="dialog" aria-labelledby={`${id}-title`} hidden>
+  style={`--win-accent:${accent}`} role="dialog" aria-labelledby={`${id}-title`} tabindex="-1" hidden>
   <header class="window__title">
     <h2 id={`${id}-title`}>{title}</h2>
     <div class="window__buttons">
-      <button type="button" data-action="minimize" aria-label={`Minimize ${title}`}>–</button>
-      <button type="button" data-action="maximize" aria-label={`Maximize ${title}`}>□</button>
-      <button type="button" data-action="close" aria-label={`Close ${title}`}>×</button>
+      <button type="button" data-action="minimize" aria-label={`${t(lang, "aria.minimize")} ${title}`}>–</button>
+      <button type="button" data-action="maximize" aria-label={`${t(lang, "aria.maximize")} ${title}`}>□</button>
+      <button type="button" data-action="close" aria-label={`${t(lang, "aria.close")} ${title}`}>×</button>
     </div>
   </header>
   <div class="window__body"><slot /></div>

@@ -19,13 +19,16 @@ function init() {
 
   function load() {
     try {
-      const s = JSON.parse(localStorage.getItem(KEY));
-      if (s && s.v === 1 && s.windows && typeof s.windows === "object") {
-        for (const id of Object.keys(s.windows)) if (!wins.has(id)) delete s.windows[id]; // outdated ids
-        return s;
+      const raw = localStorage.getItem(KEY);
+      if (raw !== null) {
+        const s = JSON.parse(raw);
+        if (s && s.v === 1 && s.windows && typeof s.windows === "object") {
+          for (const id of Object.keys(s.windows)) if (!wins.has(id)) delete s.windows[id]; // outdated ids
+          return s;
+        }
       }
     } catch {}
-    return { v: 1, windows: {} };
+    return { v: 1, windows: wins.has("about") ? { about: { open: true } } : {} };
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 
@@ -86,13 +89,38 @@ function init() {
     const open = ids.filter((i) => state.windows[i]?.open && !state.windows[i].min);
     active = open.sort((a, b) => state.windows[b].z - state.windows[a].z)[0] ?? null;
   }
-  function open(id) {
+  function open(id, moveFocus = false) {
+    if (!wins.has(id)) return;
     const s = normalize(id);
     s.open = true; s.min = false;
     focus(id);
+    if (moveFocus) {
+      const win = wins.get(id);
+      const target = win?.querySelector("[data-autofocus]") || win;
+      target?.focus({ preventScroll: true });
+    }
   }
   function close(id) {
+    if (!wins.has(id)) return;
+    const el = wins.get(id);
+    const hadFocus = el && el.contains(document.activeElement);
     const s = state.windows[id]; s.open = false; s.min = false;
+    pickNext(); renderAll(); save();
+    if (id === "blog") {
+      const url = new URL(location.href);
+      if (url.searchParams.get("open")?.startsWith("blog")) {
+        url.searchParams.delete("open");
+        history.replaceState(null, "", url);
+      }
+    }
+    if (hadFocus) {
+      if (active) wins.get(active)?.focus({ preventScroll: true });
+      else document.querySelector(`[data-open="${id}"]`)?.focus({ preventScroll: true });
+    }
+  }
+  function resetLayout() {
+    state.windows = wins.has("about") ? { about: { open: true } } : {};
+    zTop = 10;
     pickNext(); renderAll(); save();
   }
   function minimize(id) {
@@ -106,7 +134,7 @@ function init() {
 
   document.addEventListener("click", (e) => {
     const icon = e.target.closest("[data-open]");
-    if (icon) return open(icon.dataset.open);
+    if (icon) return open(icon.dataset.open, true);
     const act = e.target.closest("[data-action]");
     const win = act?.closest("[data-window]");
     if (!win) return;
@@ -115,6 +143,20 @@ function init() {
     if (act.dataset.action === "minimize") minimize(id);
     if (act.dataset.action === "maximize") toggleMax(id);
   });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !document.querySelector("[data-modal]:not([hidden])") && active && state.windows[active]?.open && !state.windows[active].min) {
+      close(active);
+    }
+  });
+
+  document.addEventListener("seiki:open", (e) => {
+    const { id, sub, focus: moveFocus = true } = e.detail || {};
+    open(id, moveFocus);
+    if (id === "blog" && sub) document.dispatchEvent(new CustomEvent("seiki:open-blog", { detail: { slug: sub } }));
+  });
+  document.addEventListener("seiki:close", (e) => close(e.detail?.id));
+  document.addEventListener("seiki:reset-layout", resetLayout);
 
   desk.addEventListener("dblclick", (e) => {
     const title = e.target.closest(".window__title");
@@ -168,8 +210,22 @@ function init() {
 
   window.addEventListener("resize", renderAll); // keep windows inside the screen
 
+  const deepOpen = new URLSearchParams(location.search).get("open");
+  let pendingBlogSlug = null;
+  if (deepOpen) {
+    for (const token of deepOpen.split(",").map((x) => x.trim())) {
+      const [id, sub] = token.split(":");
+      if (wins.has(id)) {
+        const s = normalize(id);
+        s.open = true; s.min = false; s.z = ++zTop;
+        if (id === "blog" && sub) pendingBlogSlug = sub;
+      }
+    }
+  }
+
   pickNext();
   renderAll();
+  if (pendingBlogSlug) document.dispatchEvent(new CustomEvent("seiki:open-blog", { detail: { slug: pendingBlogSlug } }));
 
   const clock = document.querySelector("[data-clock]");
   const tick = () => { if (clock) clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };

@@ -4,30 +4,40 @@ import { t } from "../../i18n/index.js";
 import DesktopIcon from "./DesktopIcon.astro";
 import Window from "./Window.astro";
 import Taskbar from "./Taskbar.astro";
+import ShortcutGuide from "./ShortcutGuide.astro";
+import CommandPalette from "./CommandPalette.astro";
 import About from "../sections/About.astro";
+import Blog from "../sections/Blog.astro";
 import Contact from "../sections/Contact.astro";
 import Shelf from "../sections/Shelf.astro";
 import Lingos from "../sections/Lingos.astro";
+import Terminal from "../sections/Terminal.astro";
 
 const { lang = "en" } = Astro.props;
-const sections = { about: About, contact: Contact, shelf: Shelf, lingos: Lingos }; // others show a placeholder
+const sections = { about: About, blog: Blog, contact: Contact, shelf: Shelf, lingos: Lingos, terminal: Terminal }; // others show a placeholder
 const visible = apps.filter((a) => !a.hidden);
 ---
 <main class="desktop" data-desktop>
-  <nav class="desktop__icons" aria-label="Desktop">
+  <nav class="desktop__icons" aria-label={t(lang, "aria.desktop")}>
     {visible.map((a) => <DesktopIcon id={a.id} label={t(lang, `app.${a.id}`)} glyph={a.glyph} accent={a.accent} />)}
   </nav>
   {visible.map((a) => {
     const Section = sections[a.id];
     return (
-      <Window id={a.id} title={t(lang, `app.${a.id}`)} accent={a.accent} w={a.w} h={a.h}>
-        {Section ? <Section lang={lang} /> : <p>{t(lang, "soon")}</p>}
+      <Window id={a.id} title={t(lang, `app.${a.id}`)} accent={a.accent} w={a.w} h={a.h} lang={lang}>
+        {Section ? <Section lang={lang} /> : <p class="soon">{t(lang, "placeholder")}</p>}
       </Window>
     );
   })}
 </main>
+<ShortcutGuide lang={lang} />
+<CommandPalette lang={lang} />
 <Taskbar lang={lang} />
 <script>
+  import "../../scripts/blog.js";
   import "../../scripts/window-manager.js";
   import "../../scripts/tabs.js";
+  import "../../scripts/terminal.js";
+  import "../../scripts/command-palette.js";
+  import "../../scripts/shortcut-guide.js";
 </script>

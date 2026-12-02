@@ -5,13 +5,19 @@ import "../styles/desktop.css";
 import "../styles/windows.css";
 import "../styles/sections.css";
 import "../styles/mobile.css";
-const { title = "seikiihome", lang = "en" } = Astro.props;
+import { t } from "../i18n/index.js";
+const { title = "seikiihome", lang = "en", description = t(lang, "meta.description"), bodyClass = "" } = Astro.props;
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <script is:inline>
@@ -23,7 +29,7 @@ const { title = "seikiihome", lang = "en" } = Astro.props;
       } catch (e) {}
     </script>
   </head>
-  <body>
+  <body class={bodyClass || undefined}>
     <slot />
   </body>
 </html>

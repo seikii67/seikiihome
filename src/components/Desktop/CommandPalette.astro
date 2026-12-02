@@ -1,0 +1,123 @@
+---
+import { getPublishedPosts } from "../../data/blog.js";
+import { apps } from "../../data/desktop-apps.js";
+import { langs, t } from "../../i18n/index.js";
+
+const { lang = "en" } = Astro.props;
+const visible = apps.filter((a) => !a.hidden);
+const posts = await getPublishedPosts();
+---
+<div class="modal-backdrop" data-modal="launcher" hidden>
+  <section
+    class="modal modal--launcher"
+    role="dialog"
+    aria-modal="true"
+    aria-label={t(lang, "aria.launcher")}
+    tabindex="-1"
+  >
+    <div class="launcher__head">
+      <span class="launcher__prompt" aria-hidden="true">&gt;</span>
+      <input
+        type="text"
+        class="launcher__input"
+        data-launcher-input
+        placeholder={t(lang, "launcher.placeholder")}
+        aria-label={t(lang, "aria.launcher")}
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="guide__key">Esc</kbd>
+    </div>
+    <ul class="launcher__list" role="listbox" data-launcher-list>
+      {visible.map((a) => (
+        <li>
+          <button
+            type="button"
+            class="launcher__item"
+            role="option"
+            data-cmd="open"
+            data-arg={a.id}
+            data-keywords={`${a.id} ${t(lang, `app.${a.id}`)} open`}
+          >
+            <span class="launcher__glyph" style={`color:${a.accent}`}>[{a.glyph}]</span>
+            <span class="launcher__name">./{t(lang, `app.${a.id}`)}</span>
+            <span class="launcher__meta">{t(lang, "launcher.open")}</span>
+          </button>
+        </li>
+      ))}
+      {posts.map((post) => (
+        <li>
+          <button
+            type="button"
+            class="launcher__item"
+            role="option"
+            data-cmd="open"
+            data-arg="blog"
+            data-sub={post.id}
+            data-keywords={`blog post ${post.id} ${post.data.title} ${post.data.tags.join(" ")}`}
+          >
+            <span class="launcher__glyph" style="color:var(--accent-pink)">[✎]</span>
+            <span class="launcher__name">./blog/{post.id} — {post.data.title}</span>
+            <span class="launcher__meta">[{post.data.lang}]</span>
+          </button>
+        </li>
+      ))}
+      <li>
+        <button
+          type="button"
+          class="launcher__item"
+          role="option"
+          data-cmd="theme"
+          data-keywords="theme dark light mode color"
+        >
+          <span class="launcher__glyph">[◐]</span>
+          <span class="launcher__name">{t(lang, "launcher.toggleTheme")}</span>
+          <span class="launcher__meta">theme</span>
+        </button>
+      </li>
+      <li>
+        <button
+          type="button"
+          class="launcher__item"
+          role="option"
+          data-cmd="guide"
+          data-keywords="shortcuts guide help keys ?"
+        >
+          <span class="launcher__glyph">[?]</span>
+          <span class="launcher__name">{t(lang, "launcher.showGuide")}</span>
+          <span class="launcher__meta">?</span>
+        </button>
+      </li>
+      <li>
+        <button
+          type="button"
+          class="launcher__item"
+          role="option"
+          data-cmd="reset"
+          data-keywords="reset layout windows desktop"
+        >
+          <span class="launcher__glyph">[↺]</span>
+          <span class="launcher__name">{t(lang, "launcher.resetLayout")}</span>
+          <span class="launcher__meta">reset</span>
+        </button>
+      </li>
+      {langs.filter((l) => l.code !== lang).map((l) => (
+        <li>
+          <button
+            type="button"
+            class="launcher__item"
+            role="option"
+            data-cmd="nav"
+            data-arg={l.path}
+            data-keywords={`lang language ${l.code} ${l.label}`}
+          >
+            <span class="launcher__glyph">[文]</span>
+            <span class="launcher__name">lang → {l.label}</span>
+            <span class="launcher__meta">{l.path}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="launcher__empty" data-launcher-empty hidden>{t(lang, "launcher.empty")}</p>
+  </section>
+</div>

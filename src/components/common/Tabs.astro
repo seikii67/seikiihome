@@ -1,28 +1,39 @@
 ---
-// tabs = [{ id, label, url? , text? }]. A tab with url shows that site in a frame.
-const { name, tabs = [], openText = "open in new tab ↗", note = "" } = Astro.props;
+// Shared accessible tabs wired to src/scripts/tabs.js.
+// Pass tabs = [{ id, label }] and supply panel content via named slots matching each tab id.
+const { name, tabs = [] } = Astro.props;
+const panels = await Promise.all(
+  tabs.map(async (tab) => ({
+    ...tab,
+    html: Astro.slots.has(tab.id) ? await Astro.slots.render(tab.id) : "",
+  }))
+);
 ---
 <div class="tabs" data-tabs>
-  <div class="tablist" role="tablist">
-    {tabs.map((t, i) => (
-      <button type="button" role="tab" class="tab" id={`${name}-tab-${t.id}`}
-        aria-controls={`${name}-panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"}
-        tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+  <div class="tabs__list" role="tablist">
+    {tabs.map((tab, i) => (
+      <button
+        type="button"
+        class="tab"
+        role="tab"
+        id={`${name}-tab-${tab.id}`}
+        data-tab={tab.id}
+        aria-controls={`${name}-panel-${tab.id}`}
+        aria-selected={i === 0 ? "true" : "false"}
+        tabindex={i === 0 ? 0 : -1}
+      >{tab.label}</button>
     ))}
   </div>
-  {tabs.map((t, i) => (
-    <div class="tabpanel" role="tabpanel" id={`${name}-panel-${t.id}`}
-      aria-labelledby={`${name}-tab-${t.id}`} hidden={i !== 0}>
-      {t.url ? (
-        <>
-          <div class="embed-bar">
-            <a href={t.url} target="_blank" rel="noopener noreferrer">{openText}</a>
-            <span class="embed-note">{note}</span>
-          </div>
-          <iframe class="embed" src={t.url} title={t.label} loading="lazy" referrerpolicy="no-referrer"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
-        </>
-      ) : <p>{t.text}</p>}
+  {panels.map((panel, i) => (
+    <div
+      class="tabs__panel"
+      role="tabpanel"
+      id={`${name}-panel-${panel.id}`}
+      data-panel={panel.id}
+      aria-labelledby={`${name}-tab-${panel.id}`}
+      hidden={i !== 0}
+    >
+      <Fragment set:html={panel.html} />
     </div>
   ))}
 </div>

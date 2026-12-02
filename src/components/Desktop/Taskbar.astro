@@ -1,14 +1,22 @@
 ---
-import { langs } from "../../i18n/index.js";
+import { langs, t } from "../../i18n/index.js";
 const { lang = "en" } = Astro.props;
 ---
 <footer class="taskbar">
-  <span class="taskbar__start">seikiihome</span>
+  <button type="button" class="taskbar__start" data-launcher-toggle aria-label={t(lang, "aria.launcher")}>seikiihome</button>
   <div class="taskbar__tasks" data-tasks></div>
-  <nav class="lang-switch" aria-label="Language">
+  <nav class="lang-switch" aria-label={t(lang, "aria.language")}>
     {langs.map((l) => <a href={l.path} lang={l.code} aria-current={l.code === lang ? "true" : undefined}>{l.label}</a>)}
   </nav>
-  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">☾</button>
+  <button type="button" class="taskbar__btn" data-guide-toggle aria-label={t(lang, "aria.guide")}>?</button>
+  <button
+    type="button"
+    class="theme-toggle"
+    data-theme-toggle
+    data-label-light={t(lang, "aria.themeLight")}
+    data-label-dark={t(lang, "aria.themeDark")}
+    aria-label={t(lang, "aria.themeDark")}
+  >☾</button>
   <span class="taskbar__clock" data-clock></span>
 </footer>
 <script>

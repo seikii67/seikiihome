@@ -22,18 +22,22 @@
   background: var(--bar-bg); border-top: var(--border-width) solid var(--border);
   font-size: var(--text-sm); color: var(--text);
 }
-.taskbar__start { color: var(--accent-pink); font-weight: 700; white-space: nowrap; }
+.taskbar__start {
+  background: none; border: 1px solid transparent; border-radius: var(--radius);
+  padding: 0 var(--space-1); color: var(--accent-pink); font-weight: 700; white-space: nowrap;
+}
+.taskbar__start:hover { border-color: var(--border-active); }
 .taskbar__tasks { flex: 1; display: flex; gap: var(--space-2); overflow-x: auto; }
-.task, .theme-toggle {
+.task, .theme-toggle, .taskbar__btn {
   background: none; border: 1px solid transparent; border-radius: var(--radius);
   padding: 0 var(--space-1); font: inherit; color: var(--dim); white-space: nowrap;
 }
-.task::before, .theme-toggle::before { content: "["; }
-.task::after, .theme-toggle::after { content: "]"; }
-.theme-toggle { color: var(--text); }
+.task::before, .theme-toggle::before, .taskbar__btn::before { content: "["; }
+.task::after, .theme-toggle::after, .taskbar__btn::after { content: "]"; }
+.theme-toggle, .taskbar__btn { color: var(--text); }
 .task.is-active { color: var(--win-accent); border-color: var(--border-active); }
 .task.is-min { font-style: italic; }
-.task:hover, .theme-toggle:hover { color: var(--accent-pink); }
+.task:hover, .theme-toggle:hover, .taskbar__btn:hover { color: var(--accent-pink); }
 .taskbar__clock { color: var(--dim); min-width: 5ch; text-align: right; }
 
 /* language switch: en jp vi (current one is bracketed) */

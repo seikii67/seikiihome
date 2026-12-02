@@ -1,0 +1,41 @@
+---
+import contact from "../../data/contact.json";
+import shelf from "../../data/shelf.json";
+import { formatDate, getPublishedPosts } from "../../data/blog.js";
+import { apps } from "../../data/desktop-apps.js";
+import { t } from "../../i18n/index.js";
+
+const { lang = "en" } = Astro.props;
+const posts = await getPublishedPosts();
+const payload = JSON.stringify({
+  lang,
+  apps: apps.filter((a) => !a.hidden).map((a) => ({ id: a.id, label: t(lang, `app.${a.id}`) })),
+  posts: posts.map((p) => ({
+    id: p.id,
+    title: p.data.title,
+    date: formatDate(p.data.date),
+    lang: p.data.lang,
+    tags: p.data.tags,
+  })),
+  shelf: shelf.tabs.map((x) => `${x.id}: ${x.url}`),
+  contact: contact.items.map((x) => `${x.label}: ${x.url || t(lang, "placeholder")}`),
+});
+---
+<div class="term" data-terminal data-term-info={payload}>
+  <div class="term__log" role="log" aria-live="polite" data-term-log>
+    <p class="term__line term__line--dim">{t(lang, "terminal.welcome")}</p>
+  </div>
+  <form class="term__form" data-term-form>
+    <span class="term__prompt" aria-hidden="true">seiki@home:~$</span>
+    <input
+      type="text"
+      class="term__input"
+      data-term-input
+      data-autofocus
+      aria-label={t(lang, "terminal.label")}
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+    />
+  </form>
+</div>

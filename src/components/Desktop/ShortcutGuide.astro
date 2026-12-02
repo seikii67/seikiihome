@@ -1,0 +1,45 @@
+---
+import { t } from "../../i18n/index.js";
+const { lang = "en" } = Astro.props;
+
+const items = [
+  { key: "launcher", desktopOnly: false },
+  { key: "guide", desktopOnly: false },
+  { key: "esc", desktopOnly: false },
+  { key: "tabs", desktopOnly: false },
+  { key: "max", desktopOnly: true },
+  { key: "mid", desktopOnly: true },
+  { key: "resize", desktopOnly: true },
+];
+---
+<div class="modal-backdrop" data-modal="guide" hidden>
+  <section
+    class="modal modal--guide"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guide-title"
+    tabindex="-1"
+  >
+    <header class="window__title">
+      <h2 id="guide-title">{t(lang, "guide.title")}</h2>
+      <div class="window__buttons">
+        <button type="button" data-guide-close aria-label={`${t(lang, "aria.close")} ${t(lang, "guide.title")}`}>×</button>
+      </div>
+    </header>
+    <div class="modal__body">
+      <p class="guide__subtitle">{t(lang, "guide.subtitle")}</p>
+      <ul class="guide__list">
+        {items.map((item) => (
+          <li class={item.desktopOnly ? "guide__row guide__desktop-only" : "guide__row"}>
+            <kbd class="guide__key">{t(lang, `guide.key.${item.key}`)}</kbd>
+            <span class="guide__desc">{t(lang, `guide.desc.${item.key}`)}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="guide__actions">
+        <button type="button" class="tui-btn tui-btn--primary" data-guide-skip>{t(lang, "guide.skip")}</button>
+        <button type="button" class="tui-btn" data-guide-launcher>{t(lang, "guide.launcher")}</button>
+      </div>
+    </div>
+  </section>
+</div>

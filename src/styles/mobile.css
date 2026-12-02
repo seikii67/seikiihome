@@ -8,8 +8,12 @@
   .window { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; }
   .window__resize, [data-action="minimize"], [data-action="maximize"], .taskbar__tasks { display: none; }
   .window__title { cursor: default; }
-  .window__buttons button, .theme-toggle, .lang-switch a {
+  .window__buttons button, .theme-toggle, .taskbar__btn, .lang-switch a {
     min-width: 40px; min-height: 40px; display: grid; place-items: center;
   }
   .taskbar { justify-content: space-between; }
+  .guide__desktop-only { display: none; }
+  .launcher__input, .term__input { font-size: 1rem; }
+  .reader { padding: var(--space-3) var(--space-2); }
+  .reader__card { padding: var(--space-3); }
 }

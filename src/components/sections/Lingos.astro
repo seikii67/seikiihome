@@ -1,17 +1,12 @@
 ---
 import { t } from "../../i18n/index.js";
+import Tabs from "../common/Tabs.astro";
 const { lang = "en" } = Astro.props;
-const tabs = ["jp", "en", "zh", "vi"]; // add a language: add its code here
+const langs = ["jp", "en", "zh", "vi"]; // add a language: add its code here
+const tabs = langs.map((id) => ({ id, label: id }));
 ---
-<div class="tabs" data-tabs>
-  <div class="tabs__list" role="tablist">
-    {tabs.map((x, i) => (
-      <button type="button" class="tab" role="tab" data-tab={x} aria-selected={i === 0 ? "true" : "false"}>{x}</button>
-    ))}
-  </div>
-  {tabs.map((x, i) => (
-    <div class="tabs__panel" role="tabpanel" data-panel={x} hidden={i !== 0}>
-      <p class="soon">{t(lang, "placeholder")}</p>
-    </div>
+<Tabs name="lingos" tabs={tabs}>
+  {langs.map((id) => (
+    <p slot={id} class="soon">{t(lang, "placeholder")}</p>
   ))}
-</div>
+</Tabs>
