@@ -1,14 +1,41 @@
 ---
 import data from "../../data/shelf.json";
+import { getAnime } from "../../data/anilist.js";
+import { getVNs } from "../../data/vndb.js";
+import { getTopAlbums } from "../../data/listenbrainz.js";
 import { t } from "../../i18n/index.js";
 import Tabs from "../common/Tabs.astro";
 const { lang = "en" } = Astro.props;
 const tabs = data.tabs.map((x) => ({ id: x.id, label: t(lang, `shelf.${x.id}`) }));
+// Own entries (shelf.json: title, url?, cover?, note?) come first; anime pulls AniList and vn pulls VNDB and music pulls ListenBrainz top albums at build time.
+const anime = await getAnime(data.anilist);
+const vns = await getVNs(data.vndb);
+const albums = await getTopAlbums(data.listenbrainz);
+const list = (x) => [...x.items, ...(x.id === "anime" ? anime : []), ...(x.id === "vn" ? vns : []), ...(x.id === "music" ? albums : [])];
 ---
 <Tabs name="shelf" tabs={tabs}>
   {data.tabs.map((x) => (
-    <a slot={x.id} class="open-card" href={x.url} target="_blank" rel="noopener noreferrer">
-      {new URL(x.url).hostname} {t(lang, "open")}
-    </a>
+    <div slot={x.id} class="shelf">
+      {list(x).length === 0 ? <p class="soon">{t(lang, "placeholder")}</p> : (
+        <ul class="covers">
+          {list(x).map((i) => (
+            <li>
+              {i.url ? <a class="cover" href={i.url} target="_blank" rel="noopener noreferrer" title={i.title}>
+                {i.cover ? <img src={i.cover} alt="" loading="lazy" width="90" height="128" /> : <span class="cover__ph">{i.title}</span>}
+              </a> : <span class="cover">
+                {i.cover ? <img src={i.cover} alt="" loading="lazy" width="90" height="128" /> : <span class="cover__ph">{i.title}</span>}
+              </span>}
+              <span class="cover__title">{i.title}</span>
+              {i.note && <span class="cover__note">{i.note}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {x.url && (
+        <a class="open-card" href={x.url} target="_blank" rel="noopener noreferrer">
+          {new URL(x.url).hostname} {t(lang, "open")}
+        </a>
+      )}
+    </div>
   ))}
 </Tabs>

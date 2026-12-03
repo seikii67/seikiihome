@@ -159,8 +159,11 @@ function init() {
   document.addEventListener("seiki:reset-layout", resetLayout);
 
   desk.addEventListener("dblclick", (e) => {
-    const title = e.target.closest(".window__title");
-    if (title && !e.target.closest("button") && !mobile.matches) toggleMax(title.closest("[data-window]").dataset.window);
+    if (mobile.matches) return;
+    // Pointer capture (used for dragging) retargets the event to the window, so find the title bar by position.
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    const title = hit?.closest(".window__title");
+    if (title && !hit.closest("button")) toggleMax(title.closest("[data-window]").dataset.window);
   });
 
   desk.addEventListener("pointerdown", (e) => {

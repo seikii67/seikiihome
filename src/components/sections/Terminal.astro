@@ -17,8 +17,8 @@ const payload = JSON.stringify({
     lang: p.data.lang,
     tags: p.data.tags,
   })),
-  shelf: shelf.tabs.map((x) => `${x.id}: ${x.url}`),
-  contact: contact.items.map((x) => `${x.label}: ${x.url || t(lang, "placeholder")}`),
+  shelf: shelf.tabs.map((x) => `${x.id}: ${x.url || t(lang, "placeholder")}`),
+  contact: contact.items.map((x) => `${x.label}: ${x.url || t(lang, x.soonKey ?? "placeholder")}`),
 });
 ---
 <div class="term" data-terminal data-term-info={payload}>

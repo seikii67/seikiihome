@@ -1,12 +1,60 @@
 ---
+import data from "../../data/lingos.json";
 import { t } from "../../i18n/index.js";
 import Tabs from "../common/Tabs.astro";
 const { lang = "en" } = Astro.props;
-const langs = ["jp", "en", "zh", "vi"]; // add a language: add its code here
-const tabs = langs.map((id) => ({ id, label: id }));
+const codes = ["jp", "en", "zh", "vi"]; // add a language: add its code here and its words in lingos.json
+const htmlLang = { jp: "ja", en: "en", zh: "zh", vi: "vi" };
+const tabs = [{ id: "parallel", label: t(lang, "lingos.parallel") }, ...codes.map((id) => ({ id, label: id }))];
+const pick = (o) => o?.[lang] ?? o?.en ?? "";
 ---
 <Tabs name="lingos" tabs={tabs}>
-  {langs.map((id) => (
-    <p slot={id} class="soon">{t(lang, "placeholder")}</p>
+  <div slot="parallel" class="par" data-par>
+    <div class="par__bar" role="group" aria-label={t(lang, "lingos.pick")}>
+      {data.passages.map((p, i) => (
+        <button type="button" class="tab" data-par-pick={p.id} aria-pressed={i === 0 ? "true" : "false"}>{pick(p.title)}</button>
+      ))}
+    </div>
+    <div class="par__bar" role="group" aria-label={t(lang, "lingos.show")}>
+      {codes.map((c) => (
+        <button type="button" class="tab" data-par-lang={c} aria-pressed="true">{c}</button>
+      ))}
+    </div>
+    {data.passages.map((p, i) => (
+      <section class="par__passage" data-par-panel={p.id} hidden={i !== 0}>
+        <ol class="par__lines">
+          {p.lines.map((line) => (
+            <li class="par__line">
+              {codes.map((c) => (
+                <p class={`par__row par__${c}`} lang={htmlLang[c]}><span class="par__tag" aria-hidden="true">{c}</span>{line[c]}</p>
+              ))}
+              {line.note && (
+                <>
+                  <button type="button" class="par__note-btn" data-par-note aria-expanded="false">[{t(lang, "lingos.note")}]</button>
+                  <p class="par__note" hidden>{pick(line.note)}</p>
+                </>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p class="par__source">{p.source}</p>
+      </section>
+    ))}
+  </div>
+  {codes.map((id) => (
+    <div slot={id} class="wotd" data-wotd data-words={JSON.stringify(data.words[id] ?? [])}>
+      <p class="wotd__label">{t(lang, "lingos.today")}</p>
+      {(data.words[id] ?? []).length === 0 ? <p class="soon">{t(lang, "placeholder")}</p> : (
+        <>
+          <p class="wotd__word" data-w lang={htmlLang[id]}>{data.words[id][0].w}</p>
+          <p class="wotd__read" data-r>{data.words[id][0].r}</p>
+          <p class="wotd__mean" data-m>{data.words[id][0].m}</p>
+          <div class="wotd__nav">
+            <button type="button" class="tab" data-wotd-step="-1">{t(lang, "lingos.prev")}</button>
+            <button type="button" class="tab" data-wotd-step="1">{t(lang, "lingos.next")}</button>
+          </div>
+        </>
+      )}
+    </div>
   ))}
 </Tabs>

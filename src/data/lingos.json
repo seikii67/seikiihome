@@ -1,0 +1,261 @@
+{
+  "passages": [
+    {
+      "id": "frog",
+      "title": {
+        "en": "Bashō · old pond",
+        "ja": "芭蕉・古池",
+        "vi": "Bashō · ao xưa"
+      },
+      "source": "Matsuo Bashō, 1686 (public domain). Translations are my own.",
+      "lines": [
+        {
+          "jp": "古池や",
+          "en": "An old pond —",
+          "zh": "古池塘——",
+          "vi": "Ao cũ —",
+          "note": {
+            "en": "「や」 is a cutting word: a pause with a little gasp. English has no word for it, so the dash only imitates it.",
+            "ja": "「や」は切れ字。間と詠嘆を作る言葉で、英語には対応する語がなく、ダッシュは真似にすぎない。",
+            "vi": "「や」 là từ cắt (kireji): một quãng ngắt kèm chút thảng thốt. Tiếng Anh không có từ tương đương, dấu gạch chỉ bắt chước."
+          }
+        },
+        {
+          "jp": "蛙飛びこむ",
+          "en": "a frog jumps in,",
+          "zh": "青蛙跃入",
+          "vi": "ếch nhảy vào,",
+          "note": {
+            "en": "蛙 has no number. English must choose “a frog” or “frogs”, and famous translators have chosen both. Chinese and Vietnamese keep the blur.",
+            "ja": "「蛙」は単数・複数を示さない。英語は a frog か frogs かを選ばされ、有名な訳者も両方選んできた。中国語とベトナム語は曖昧さを残せる。",
+            "vi": "「蛙」 không phân biệt số ít/nhiều. Tiếng Anh buộc phải chọn “a frog” hay “frogs”; tiếng Trung và tiếng Việt giữ được sự mơ hồ."
+          }
+        },
+        {
+          "jp": "水の音",
+          "en": "the sound of water.",
+          "zh": "水声响起。",
+          "vi": "tiếng nước vang.",
+          "note": {
+            "en": "Plain and abstract: “the sound of water”, not “a splash”. Translations that add “splash” explain too much.",
+            "ja": "素朴で抽象的な「水の音」。「ぽちゃん」と訳すと説明しすぎになる。",
+            "vi": "Giản dị và trừu tượng: “tiếng nước”, không phải “tiếng tõm”. Thêm từ tượng thanh là giải thích quá."
+          }
+        }
+      ]
+    },
+    {
+      "id": "idioms",
+      "title": {
+        "en": "idioms",
+        "ja": "慣用句",
+        "vi": "thành ngữ"
+      },
+      "source": "Common sayings. Equivalents are my own picks, not literal.",
+      "lines": [
+        {
+          "jp": "猿も木から落ちる",
+          "en": "Even experts make mistakes.",
+          "zh": "人有失足，马有失蹄。",
+          "vi": "Nhân vô thập toàn.",
+          "note": {
+            "en": "Literally “even monkeys fall from trees”. Chinese swaps the monkey for a horse; Vietnamese drops the animal and says nobody is perfect.",
+            "ja": "直訳は「猿でも木から落ちる」。中国語は猿が馬になり、ベトナム語は動物を消して「完璧な人はいない」と言う。",
+            "vi": "Nghĩa đen: “khỉ cũng rơi khỏi cây”. Tiếng Trung đổi khỉ thành ngựa; tiếng Việt bỏ con vật và nói “không ai hoàn hảo”."
+          }
+        },
+        {
+          "jp": "七転び八起き",
+          "en": "Fall seven times, get up eight.",
+          "zh": "跌倒七次，爬起八次。",
+          "vi": "Ngã bảy lần, đứng dậy tám lần.",
+          "note": {
+            "en": "The count is the point: one more rising than falling. This one translates almost word for word.",
+            "ja": "数がポイントで、転ぶより起きる回数が一つ多い。ほぼ逐語訳できる珍しい例。",
+            "vi": "Con số là điểm mấu chốt: đứng dậy nhiều hơn ngã một lần. Câu này dịch gần như từng chữ."
+          }
+        },
+        {
+          "jp": "猫の手も借りたい",
+          "en": "So busy I'd take any help at all.",
+          "zh": "忙得团团转。",
+          "vi": "Bận tối mắt tối mũi.",
+          "note": {
+            "en": "Literally “I’d even borrow a cat’s paw”. A cat is useless at work, which is the joke. English asks for “an extra pair of hands” instead.",
+            "ja": "直訳は「猫の手でも借りたい」。猫は役に立たないのがオチ。英語では「手がもう一組ほしい」と言う。",
+            "vi": "Nghĩa đen: “muốn mượn cả chân mèo”. Mèo vô dụng khi làm việc, đó là điểm hài. Tiếng Anh nói “thêm một đôi tay”."
+          }
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "title": {
+        "en": "untranslatables",
+        "ja": "訳しにくい言葉",
+        "vi": "từ khó dịch"
+      },
+      "source": "Short glosses are my own.",
+      "lines": [
+        {
+          "jp": "青春",
+          "en": "youth (the bright, awkward years)",
+          "zh": "青春",
+          "vi": "thanh xuân",
+          "note": {
+            "en": "青 is blue-green and 春 is spring: the “blue spring” of life. Chinese and Vietnamese borrowed it from the same characters.",
+            "ja": "青は青緑、春は春で「人生の青い春」。中国語とベトナム語も同じ漢字語を使う。",
+            "vi": "青 là xanh lam-lục, 春 là mùa xuân: “mùa xuân xanh” của đời người. Tiếng Trung và tiếng Việt dùng chung gốc chữ Hán."
+          }
+        },
+        {
+          "jp": "木漏れ日",
+          "en": "sunlight filtering through leaves",
+          "zh": "透过树叶洒下的阳光",
+          "vi": "nắng xuyên qua kẽ lá",
+          "note": {
+            "en": "One compact noun in Japanese; the other languages need a phrase.",
+            "ja": "日本語では一語の名詞。他の言語は句で説明するしかない。",
+            "vi": "Tiếng Nhật chỉ cần một danh từ; các ngôn ngữ khác phải dùng cả cụm."
+          }
+        },
+        {
+          "jp": "積ん読",
+          "en": "tsundoku: buying books and not reading them",
+          "zh": "买了书却不读",
+          "vi": "mua sách rồi để đó không đọc",
+          "note": {
+            "en": "English borrows the word whole, which says something about English-speaking bookshelves.",
+            "ja": "英語はこの語をそのまま借用している。",
+            "vi": "Tiếng Anh mượn nguyên từ này."
+          }
+        }
+      ]
+    }
+  ],
+  "words": {
+    "jp": [
+      {
+        "w": "青春",
+        "r": "せいしゅん",
+        "m": "youth, the springtime of life"
+      },
+      {
+        "w": "木漏れ日",
+        "r": "こもれび",
+        "m": "sunlight filtering through leaves"
+      },
+      {
+        "w": "懐かしい",
+        "r": "なつかしい",
+        "m": "nostalgic, fondly remembered"
+      },
+      {
+        "w": "余韻",
+        "r": "よいん",
+        "m": "lingering resonance after something ends"
+      },
+      {
+        "w": "縁",
+        "r": "えん",
+        "m": "a bond of fate between people"
+      },
+      {
+        "w": "積ん読",
+        "r": "つんどく",
+        "m": "owning books you haven't read yet"
+      }
+    ],
+    "en": [
+      {
+        "w": "ephemeral",
+        "r": "/ɪˈfem(ə)rəl/",
+        "m": "lasting a very short time"
+      },
+      {
+        "w": "liminal",
+        "r": "/ˈlɪmɪn(ə)l/",
+        "m": "on the threshold between two states"
+      },
+      {
+        "w": "halcyon",
+        "r": "/ˈhalsiən/",
+        "m": "calm and happy, usually about the past"
+      },
+      {
+        "w": "ineffable",
+        "r": "/ɪnˈefəb(ə)l/",
+        "m": "too great to be put into words"
+      },
+      {
+        "w": "mellifluous",
+        "r": "/məˈlɪflʊəs/",
+        "m": "sweet and smooth to hear"
+      },
+      {
+        "w": "serendipity",
+        "r": "/ˌserənˈdɪpɪti/",
+        "m": "a happy accident"
+      }
+    ],
+    "zh": [
+      {
+        "w": "缘分",
+        "r": "yuánfèn",
+        "m": "fate that brings people together"
+      },
+      {
+        "w": "默契",
+        "r": "mòqì",
+        "m": "unspoken understanding"
+      },
+      {
+        "w": "惦记",
+        "r": "diànjì",
+        "m": "to keep thinking about someone"
+      },
+      {
+        "w": "含蓄",
+        "r": "hánxù",
+        "m": "restrained, implied rather than said"
+      },
+      {
+        "w": "青春",
+        "r": "qīngchūn",
+        "m": "youth"
+      }
+    ],
+    "vi": [
+      {
+        "w": "thương",
+        "r": "",
+        "m": "to love tenderly; to pity; to care for"
+      },
+      {
+        "w": "nhớ",
+        "r": "",
+        "m": "to miss; to remember"
+      },
+      {
+        "w": "bình yên",
+        "r": "",
+        "m": "peaceful, safe and calm"
+      },
+      {
+        "w": "tử tế",
+        "r": "",
+        "m": "kind and decent"
+      },
+      {
+        "w": "xao xuyến",
+        "r": "",
+        "m": "a flutter of feeling in the heart"
+      },
+      {
+        "w": "lung linh",
+        "r": "",
+        "m": "shimmering"
+      }
+    ]
+  }
+}

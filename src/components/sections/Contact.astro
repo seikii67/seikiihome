@@ -15,7 +15,7 @@ const { lang = "en" } = Astro.props;
         {i.url ? (
           <a class="contact-link" href={i.url} target="_blank" rel="noopener noreferrer">{badge}<span>{i.label}</span></a>
         ) : (
-          <span class="contact-link">{badge}<span>{i.label}</span> <em class="soon">{t(lang, "placeholder")}</em></span>
+          <span class="contact-link">{badge}<span>{i.label}</span> <em class="soon">{t(lang, i.soonKey ?? "placeholder")}</em></span>
         )}
       </li>
     );

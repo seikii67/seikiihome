@@ -1,7 +1,43 @@
 {
+  "anilist": "Seikii69",
   "tabs": [
-    { "id": "books", "site": "Loreful", "url": "https://loreful.app/u/seiki" },
-    { "id": "manga", "site": "MangaBaka", "url": "https://mangabaka.org/" },
-    { "id": "anime", "site": "AniList", "url": "https://anilist.co/user/Seikii69/" }
-  ]
+    {
+      "id": "books",
+      "site": "Loreful",
+      "url": "https://loreful.app/u/seiki",
+      "items": []
+    },
+    {
+      "id": "manga",
+      "site": "MangaBaka",
+      "url": "https://mangabaka.org/",
+      "items": []
+    },
+    {
+      "id": "anime",
+      "site": "AniList",
+      "url": "https://anilist.co/user/Seikii69/",
+      "items": []
+    },
+    {
+      "id": "vn",
+      "site": "VNDB",
+      "url": "https://vndb.org/u371111",
+      "items": []
+    },
+    {
+      "id": "games",
+      "site": "Backloggd",
+      "url": "https://backloggd.com/u/seikii/",
+      "items": []
+    },
+    {
+      "id": "music",
+      "site": "ListenBrainz",
+      "url": "https://listenbrainz.org/user/seikii/",
+      "items": []
+    }
+  ],
+  "vndb": "u371111",
+  "listenbrainz": "seikii"
 }
